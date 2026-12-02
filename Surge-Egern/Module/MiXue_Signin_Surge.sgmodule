@@ -1,7 +1,7 @@
 #!name=蜜雪冰城签到（通知增强）
 #!desc=蜜雪冰城每日签到与雪王铺任务；可设置Token自动获取开关、签到时间，并接收签到完成通知。
 #!author=Surge adaptation · based on Sliverkiss original
-#!version=1.0.0-surge
+#!version=1.0.1-surge
 #!homepage=https://son.zhiaon.top/m/module-2.sgmodule
 #!arguments=ENABLE_CAPTURE:true,HOUR:8,MINUTE:30
 #!arguments-desc=ENABLE_CAPTURE：是否自动捕获/更新Token，true开启，false关闭，默认开启；HOUR：签到小时（0–23），默认8；MINUTE：签到分钟（0–59），默认30。每日按设备本地时间执行一次。
