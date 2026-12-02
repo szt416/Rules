@@ -223,6 +223,11 @@ async function activityIndex() {
 //获取Cookie
 async function getCookie() {
     try {
+        const captureArg = String(typeof $argument === 'string' ? $argument : 'ENABLE_CAPTURE=true');
+        if (/(?:^|&)ENABLE_CAPTURE=false(?:&|$)/i.test(captureArg)) {
+            console.log('Token 自动获取已关闭，跳过本次捕获');
+            return;
+        }
         if ($request && $request.method === 'OPTIONS') return;
 
         const header = ObjectKeys2LowerCase($request.headers) ?? {};
@@ -240,8 +245,7 @@ async function getCookie() {
         userCookie[index] ? userCookie[index] = newData : userCookie.push(newData);
 
         $.setjson(userCookie, ckName);
-        $.msg($.name, `🎉${newData.userName}更新token成功!
-Token自动捕获保持开启`, ``);
+        $.msg($.name, `🎉${newData.userName}更新token成功!`, `Token自动获取开关当前为开启`);
 
     } catch (e) {
         throw e;
