@@ -61,19 +61,20 @@ const fetch = async (o) => {
 //------------------------------------------
 async function main() {
     try {
-        //check accounts
-        if (!userCookie?.length) throw new Error("no available accounts found");
-        $.log(`⚙️ a total of ${userCookie?.length ?? 0} accounts were identified during this operation.`);
+        const activeAccounts = userCookie.filter(user => user && user.userId && user.token);
+        if (!activeAccounts.length) throw new Error("no available accounts found; open the mini program to capture a token");
+        $.log(`⚙️ ${activeAccounts.length} valid account(s) identified; ignored ${userCookie.length - activeAccounts.length} stale cache entr(y/ies).`);
         let index = 0;
-        //doTask of userList
-        for (let user of userCookie) {
+        //doTask of valid userList only; ignore legacy rows without a userId.
+        for (let user of activeAccounts) {
             //init of user
             $.log(`\n🚀 user:${user?.userName || ++index} start work\n`),
                 $.notifyMsg = [],
                 $.ckStatus = true,
                 $.title = "",
                 $.avatar = "",
-                _headers["Access-Token"] = user.token;
+                _headers["Access-Token"] = user.token,
+                _headers["appversion"] = user.appVersion || _headers["appversion"];
             //task 
             let { point: pointF } = await getUserInfo() ?? {};
             const signResult = await signin();
@@ -235,10 +236,13 @@ async function getCookie() {
         const token = header['access-token'];
         if (!(token && body)) throw new Error("get token error,the value is empty");
 
+        const existingAccount = userCookie.find(e => e.userId == body?.data?.mobilePhone);
+        const appVersion = header['version'] || header['appversion'] || header['app-version'] || existingAccount?.appVersion;
         const newData = {
             "userId": body?.data?.mobilePhone,
             "token": token,
             "userName": body?.data?.mobilePhone,
+            "appVersion": appVersion || undefined,
         }
 
         const index = userCookie.findIndex(e => e.userId == newData.userId);
