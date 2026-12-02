@@ -1,14 +1,14 @@
 #!name=蜜雪冰城签到（通知增强）
-#!desc=蜜雪冰城每日签到与雪王铺任务；自动捕获/更新Token且不提供关闭开关；签到完成发送本地通知。
+#!desc=蜜雪冰城每日签到与雪王铺任务；可设置Token自动获取开关、签到时间，并接收签到完成通知。
 #!author=Surge adaptation · based on Sliverkiss original
 #!version=1.0.0-surge
 #!homepage=https://son.zhiaon.top/m/module-2.sgmodule
-#!arguments=HOUR:8,MINUTE:30
-#!arguments-desc=HOUR：签到小时（0–23），默认8；MINUTE：签到分钟（0–59），默认30。每天按设备本地时间执行一次。
+#!arguments=ENABLE_CAPTURE:true,HOUR:8,MINUTE:30
+#!arguments-desc=ENABLE_CAPTURE：是否自动捕获/更新Token，true开启，false关闭，默认开启；HOUR：签到小时（0–23），默认8；MINUTE：签到分钟（0–59），默认30。每日按设备本地时间执行一次。
 
 [Script]
 蜜雪冰城签到 = type=cron, cronexp="{{{MINUTE}}} {{{HOUR}}} * * *", script-path=https://raw.githubusercontent.com/szt416/Rules/refs/heads/main/Surge-Egern/Scripts/MiXue/MiXue_Signin_Surge.js, timeout=240, wake-system=true
-蜜雪冰城获取Token = type=http-response, pattern=^https:\/\/mxsa\.mxbc\.net\/api\/v1\/customer\/info(?:\?.*)?$, script-path=https://raw.githubusercontent.com/szt416/Rules/refs/heads/main/Surge-Egern/Scripts/MiXue/MiXue_Signin_Surge.js, requires-body=true, timeout=60
+蜜雪冰城获取Token = type=http-response, pattern=^https:\/\/mxsa\.mxbc\.net\/api\/v1\/customer\/info(?:\?.*)?$, script-path=https://raw.githubusercontent.com/szt416/Rules/refs/heads/main/Surge-Egern/Scripts/MiXue/MiXue_Signin_Surge.js, requires-body=true, timeout=60, argument="ENABLE_CAPTURE={{{ENABLE_CAPTURE}}}"
 
 [MITM]
 hostname = %APPEND% mxsa.mxbc.net
