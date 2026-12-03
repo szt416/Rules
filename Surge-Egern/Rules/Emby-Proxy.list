@@ -27,8 +27,7 @@ DOMAIN-SUFFIX,114514.quest
 #SDL
 DOMAIN,lite.saturdayent.top
 #PandaTV
-DOMAIN-KEYWORD,pandtv
-DOMAIN-KEYWORD,pdtvs
+DOMAIN,pdtvs.com
 #Onyra
 DOMAIN-KEYWORD,onyra
 #UHD
