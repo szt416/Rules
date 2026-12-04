@@ -221,19 +221,22 @@ function parseAccountArray(value, sourceName) {
 }
 
 function collectAccounts() {
-  // Surge module parameter is passed as the raw "email#password" string.
-  // It overrides BoxJS/persistent values so the installed module is self-contained.
+  // Surge module passes the two separate fields using a delimiter; password may contain it.
   let moduleAccount = "";
   try {
     if (typeof $argument === "string") moduleAccount = $argument.trim();
   } catch (_) {}
   if (moduleAccount) {
-    const parsed = parseAccount(moduleAccount);
+    const delimiter = "|:|";
+    const splitAt = moduleAccount.indexOf(delimiter);
+    const parsed = splitAt >= 0
+      ? { email: normalizeUsername(moduleAccount.slice(0, splitAt)), password: moduleAccount.slice(splitAt + delimiter.length) }
+      : parseAccount(moduleAccount); // Backward compatibility with the previous email#password module.
     if (parsed.email && parsed.password) {
-      log("已读取 Surge 模块账号参数");
+      log("已读取 Surge 模块邮箱/密码参数");
       return [{ name: "默认账号", email: parsed.email, password: parsed.password }];
     }
-    log("Surge 模块账号参数格式无效；请按 邮箱#密码 填写");
+    log("Surge 模块账号参数未填写完整；请分别填写邮箱和密码");
   }
 
   const storedMulti = trimString(readPersistent("AGENTROUTER_ACCOUNTS"));
