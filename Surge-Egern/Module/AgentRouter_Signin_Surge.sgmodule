@@ -1,0 +1,7 @@
+#!name=AgentRouter 自动签到
+#!desc=每日登录签到，读取个人日志核验并通知；账号参数仅保存在当前模块实例
+#!arguments=account
+#!arguments-desc=填写单账号：邮箱#密码。不要分享模块参数或配置备份。
+
+[Script]
+AgentRouter签到 = type=cron,cronexp="0 9 * * *",script-path=https://raw.githubusercontent.com/szt416/Rules/refs/heads/main/Surge-Egern/Scripts/AgentRouter/AgentRouter_Signin_Surge.js,timeout=120,argument="{{{account}}}"
