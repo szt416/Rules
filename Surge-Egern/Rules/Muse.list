@@ -1,0 +1,87 @@
+# Meta Muse (muse.ai) · Surge RULE-SET
+# Converted from Quantumult X rules: https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/QuantumultX/Rules/Muse.list
+# Source date: 2026-12-15
+#
+# Usage (in Surge profile [Rule], before generic AI / Facebook / Meta rules and before FINAL):
+#   RULE-SET,<this file URL or local path>,Muse
+# Replace "Muse" with your own policy group bound to one fixed node.
+# Do not use an auto speed-test group: changing exit IP can break the Muse session.
+#
+# Mapping: QX host -> DOMAIN, QX host-suffix -> DOMAIN-SUFFIX.
+# Surge RULE-SET files carry no policy per line; the policy is set on the RULE-SET line above.
+
+# ============================================================
+# 1. Muse core domains
+# ============================================================
+
+# Main site and subdomains: api.muse.ai, platform.muse.ai, gadgets.muse.ai, etc.
+DOMAIN-SUFFIX,muse.ai
+
+# Cloud VMs: hatch.metaaivm.com gateway and per-VM *.metaaivm.com hostnames
+DOMAIN-SUFFIX,metaaivm.com
+
+# User attachments / generated artifacts
+DOMAIN-SUFFIX,metaaiusercontent.com
+
+# Backend APIs: hatch-api.meta.ai, agent.meta.ai, api.meta.ai, hatch.meta.ai, etc.
+DOMAIN-SUFFIX,meta.ai
+
+# Legacy production domain
+DOMAIN-SUFFIX,museai.com
+
+# Chrome extension declared site domains
+DOMAIN,hatch.ecto1.ai
+DOMAIN,hatch.club
+
+# Community ruleset node domain
+DOMAIN,node.hatch.one
+
+# Meta OHTTP config and relay (Fastly edge)
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+
+# Voice dictation WebSocket
+DOMAIN,shortwave.facebook.com
+
+# VM edge entries
+DOMAIN,edge-metaclaw.c10r.facebook.com
+DOMAIN,edge-metaclaw-http.c10r.facebook.com
+DOMAIN,ep7.facebook.com
+
+# ============================================================
+# 2. Meta login / auth domains (exact hostnames only)
+# Keeps login on the same exit as Muse core without hijacking
+# all of facebook.com / meta.com. Comment out this whole section
+# if your Facebook/Instagram normally uses a different region.
+# ============================================================
+
+DOMAIN,auth.meta.com
+DOMAIN,accounts.meta.com
+DOMAIN,accountscenter.meta.com
+DOMAIN,gateway.accountscenter.meta.com
+DOMAIN,meta.graph.meta.com
+DOMAIN,ar.graph.meta.com
+DOMAIN,graph.facebook.com
+DOMAIN,b-graph.facebook.com
+DOMAIN,connect.facebook.net
+
+# ============================================================
+# 3. Optional (commented out, enable per line as needed)
+# These bind other Meta products to the same node as Muse.
+# Enable only if login state / static assets keep jumping regions.
+# ============================================================
+
+# DOMAIN,www.facebook.com
+# DOMAIN-SUFFIX,facebook.com
+# DOMAIN-SUFFIX,fbcdn.net
+# DOMAIN,fbcdn-a.akamaihd.net
+# DOMAIN-SUFFIX,meta.com
+# DOMAIN-SUFFIX,atmeta.com
+# DOMAIN-SUFFIX,llama.com
+# DOMAIN-SUFFIX,llamameta.net
+# DOMAIN-SUFFIX,instagram.com
+# DOMAIN-SUFFIX,ecto1.ai
+
+# Web subscription payment (binds all Stripe payments; enable only
+# temporarily if the payment region mismatches)
+# DOMAIN-SUFFIX,stripe.com
