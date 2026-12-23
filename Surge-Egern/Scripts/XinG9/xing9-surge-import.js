@@ -64,7 +64,21 @@ const pageScript = [
 ].join("\n");
 
 (function main() {
-  const body = typeof $response !== "undefined" ? $response.body : "";
+  // http-request 阶段：去掉条件请求头，强制源站返回完整 200 页面，
+  // 避免 Safari 拿 304 用未注入的缓存页。
+  if (typeof $response === "undefined") {
+    const headers = Object.assign({}, ($request && $request.headers) || {});
+    for (const k of Object.keys(headers)) {
+      const lk = k.toLowerCase();
+      if (lk === "if-none-match" || lk === "if-modified-since") delete headers[k];
+    }
+    headers["Cache-Control"] = "no-cache";
+    console.log("[XinG9] request phase, cache headers stripped: " + ($request && $request.url));
+    $done({ headers: headers });
+    return;
+  }
+  const body = $response.body || "";
+  console.log("[XinG9] response phase, status=" + $response.status + " body=" + body.length);
   if (!body || body.indexOf(MARKER) !== -1 || body.indexOf("</html>") === -1) {
     $done({});
     return;
@@ -82,5 +96,10 @@ const pageScript = [
   delete headers["content-length"];
   delete headers["Content-Encoding"];
   delete headers["content-encoding"];
+  delete headers["ETag"];
+  delete headers["etag"];
+  delete headers["Last-Modified"];
+  delete headers["last-modified"];
+  headers["Cache-Control"] = "no-store";
   $done({ body: newBody, headers: headers });
 })();
