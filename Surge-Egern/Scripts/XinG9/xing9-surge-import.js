@@ -31,6 +31,8 @@ const pageScript = [
   "      while ((node = walker.nextNode())) {",
   "        if (node.nodeValue.indexOf('复制链接') !== -1) {",
   "          node.nodeValue = node.nodeValue.replace('复制链接', '一键导入');",
+  "        } else if (node.nodeValue.trim() === '复制') {",
+  "          node.nodeValue = node.nodeValue.replace('复制', '导入');",
   "        }",
   "      }",
   "    }",
