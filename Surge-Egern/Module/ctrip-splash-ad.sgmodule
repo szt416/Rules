@@ -1,0 +1,14 @@
+#!name=携程旅行去开屏广告
+#!category=去广告
+#!version=v1.0.0
+#!desc=移除携程旅行开屏广告。适配版本 V8.98.4。规则来自杏九 Telegram 频道 @XinG9102（2026-12-11 发布），由山楂条转成 Surge 模块。需开启 MITM 并信任 Surge 证书。
+#!author=杏九 / 山楂条转换
+
+[Rule]
+DOMAIN,ma-adx.ctrip.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds _ reject-dict
+
+[MITM]
+hostname = %APPEND% m.ctrip.com
