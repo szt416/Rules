@@ -1,0 +1,11 @@
+#!name=XinG9 Surge 一键导入
+#!category=工具
+#!version=v1.0.0
+#!desc=把杏九去广告插件站（xingjiu29.github.io/XinG9）里的「Surge 复制链接」改成一键跳转导入 Surge。动态适配：不写死插件名单，作者以后新增的 Surge 模块（.sgmodule 直链）自动生效。需开启 MITM 并信任 Surge 证书，在 Safari 打开该站使用；卡片主「导入」按钮仍为 Loon，点展开菜单或详情里的「Surge 一键导入」即可。
+#!author=山楂条
+
+[Script]
+XinG9-Surge一键导入 = type=http-response,pattern=^https://xingjiu29\.github\.io/XinG9/(index\.html)?(\?.*)?$,script-path=https://raw.githubusercontent.com/szt416/Rules/main/Surge-Egern/Scripts/XinG9/xing9-surge-import.js,requires-body=true,max-size=1048576,timeout=5
+
+[MITM]
+hostname = %APPEND% xingjiu29.github.io
