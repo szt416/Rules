@@ -1,6 +1,6 @@
 # NAME: Domestic
 # AUTHOR: szt416 (aggregated from Domestic-Services/)
-# TOTAL: 10724
+# TOTAL: 10725
 
 DOMAIN, 5ca70e79098e6a75e5629ac024994050.rdt.tfogc.com
 DOMAIN, ad-api.adn-plus.com.cn
@@ -10726,3 +10726,4 @@ USER-AGENT,live4iphone*
 USER-AGENT,qqlive4iphone*
 USER-AGENT,walkman*
 USER-AGENT,xiami*
+DOMAIN-SUFFIX,qiekj.com
